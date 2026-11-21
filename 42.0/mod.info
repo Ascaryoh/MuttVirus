@@ -1,0 +1,12 @@
+name=Mutt Virus
+
+id=MuttVirus
+author=Ascaryoh
+modversion=0.1
+verionMin=42.21
+require=MoodleFramework,FH
+
+description=TBA
+
+poster=poster.png
+icon=poster.png
