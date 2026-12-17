@@ -1,8 +1,6 @@
 {
     "UI_trait_mutt": "Mutt",
-    "UI_trait_muttDesc": "Not human but not zombie either.",
+    "UI_trait_muttDesc": "Not human but not zed either.",
     "UI_trait_catalyst": "Catalyst",
-    "UI_trait_catalystDesc": "You have a dormant catalyst in your DNA.",
-    "UI_moodle_mutt_title": "Mutt",
-    "UI_moodle_mutt_desc": "Immune to the zombie virus."
+    "UI_trait_catalystDesc": "You have a dormant catalyst in your DNA."
 }
