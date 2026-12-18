@@ -1,13 +1,7 @@
 require 'Definitions/HairOutfitDefinitions'
 
 local cat1 = {
-    name = "F_Ikiryou",
+    name = "F_Hanna",
     onlyFor = "ZombiesDontLike",
 };
-table.insert(HairOutfitDefinitions.haircutDefinition, cat1);
-
-local cat2 = {
-    name = "F_IkiryouAlt",
-    onlyFor = "ZombiesDontLike",
-};
-table.insert(HairOutfitDefinitions.haircutDefinition, cat2);
+table.insert(HairOutfitDefinitions.haircutDefinition, cat);

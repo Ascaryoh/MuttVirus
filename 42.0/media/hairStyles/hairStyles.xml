@@ -1,44 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <hairStyles>
 	<female>
-		<name>F_Ikiryou</name>
-		<model>skinned\hair\F_Ikiryou</model>
+		<name>F_Hanna</name>
+		<model>skinned\hair\F_Hanna</model>
 		<texture>F_Hair_White</texture>
-		<alternate category="default" style="F_IkiryouG1" />
-		<alternate category="Group01" style="F_IkiryouG1" />
-		<alternate category="Group02" style="F_IkiryouG1" />
-		<alternate category="Group03" style="F_IkiryouG1" />
-		<alternate category="Group04" style="F_IkiryouG1" />
-		<alternate category="Group05" style="F_IkiryouG1" />
+		<alternate category="default" style="F_HannaG1" />
+		<alternate category="Group01" style="F_HannaG1" />
+		<alternate category="Group02" style="F_HannaG1" />
+		<alternate category="Group03" style="F_HannaG1" />
+		<alternate category="Group04" style="F_HannaG1" />
+		<alternate category="Group05" style="F_HannaG1" />
 		<alternate category="Group06" style="Bound" />
 		<level>3</level>
 		<attachedHair>false</attachedHair>
 	</female>
 	<female>
-		<name>F_IkiryouAlt</name>
-		<model>skinned\hair\F_Ikiryou</model>
-		<texture>Hair_Ikiryou</texture>
-		<alternate category="default" style="F_IkiryouAltG1" />
-		<alternate category="Group01" style="F_IkiryouAltG1" />
-		<alternate category="Group02" style="F_IkiryouAltG1" />
-		<alternate category="Group03" style="F_IkiryouAltG1" />
-		<alternate category="Group04" style="F_IkiryouAltG1" />
-		<alternate category="Group05" style="F_IkiryouAltG1" />
+		<name>F_HannaAlt</name>
+		<model>skinned\hair\F_Hanna</model>
+		<texture>Hair_Hanna</texture>
+		<alternate category="default" style="F_HannaAltG1" />
+		<alternate category="Group01" style="F_HannaAltG1" />
+		<alternate category="Group02" style="F_HannaAltG1" />
+		<alternate category="Group03" style="F_HannaAltG1" />
+		<alternate category="Group04" style="F_HannaAltG1" />
+		<alternate category="Group05" style="F_HannaAltG1" />
 		<alternate category="Group06" style="Bound" />
 		<level>3</level>
 		<attachedHair>false</attachedHair>
 	</female>
 
 	<female>
-		<name>F_IkiryouG1</name>
-		<model>skinned\hair\F_Ikiryou</model>
+		<name>F_HannaG1</name>
+		<model>skinned\hair\F_Hanna</model>
 		<texture>F_Hair_White</texture>
 		<noChoose>true</noChoose>
 	</female>
 	<female>
-		<name>F_IkiryouAltG1</name>
-		<model>skinned\hair\F_Ikiryou</model>
-		<texture>Hair_Ikiryou</texture>
+		<name>F_HannaAltG1</name>
+		<model>skinned\hair\F_Hanna</model>
+		<texture>Hair_Hanna</texture>
 		<noChoose>true</noChoose>
 	</female>
 </hairStyles>
