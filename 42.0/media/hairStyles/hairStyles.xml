@@ -3,13 +3,13 @@
 	<female>
 		<name>F_Hanna</name>
 		<model>skinned\hair\F_Hanna</model>
-		<texture>F_Hair_White</texture>
+		<texture>Hair_Hanna</texture>
 		<alternate category="default" style="F_HannaG1" />
 		<alternate category="Group01" style="F_HannaG1" />
 		<alternate category="Group02" style="F_HannaG1" />
-		<alternate category="Group03" style="F_HannaG1" />
+		<alternate category="Group03" style="F_HannaG3" />
 		<alternate category="Group04" style="F_HannaG1" />
-		<alternate category="Group05" style="F_HannaG1" />
+		<alternate category="Group05" style="F_Hanna" />
 		<alternate category="Group06" style="Bound" />
 		<level>3</level>
 		<attachedHair>false</attachedHair>
@@ -17,13 +17,13 @@
 	<female>
 		<name>F_HannaAlt</name>
 		<model>skinned\hair\F_Hanna</model>
-		<texture>Hair_Hanna</texture>
+		<texture>F_Hair_White</texture>
 		<alternate category="default" style="F_HannaAltG1" />
 		<alternate category="Group01" style="F_HannaAltG1" />
 		<alternate category="Group02" style="F_HannaAltG1" />
-		<alternate category="Group03" style="F_HannaAltG1" />
+		<alternate category="Group03" style="F_HannaAltG3" />
 		<alternate category="Group04" style="F_HannaAltG1" />
-		<alternate category="Group05" style="F_HannaAltG1" />
+		<alternate category="Group05" style="F_HannaAlt" />
 		<alternate category="Group06" style="Bound" />
 		<level>3</level>
 		<attachedHair>false</attachedHair>
@@ -31,14 +31,27 @@
 
 	<female>
 		<name>F_HannaG1</name>
-		<model>skinned\hair\F_Hanna</model>
+		<model>skinned\hair\F_HannaG1</model>
+		<texture>Hair_Hanna</texture>
+		<noChoose>true</noChoose>
+	</female>
+	<female>
+		<name>F_HannaG3</name>
+		<model>skinned\hair\F_HannaG3</model>
+		<texture>Hair_Hanna</texture>
+		<noChoose>true</noChoose>
+	</female>
+
+	<female>
+		<name>F_HannaAltG1</name>
+		<model>skinned\hair\F_HannaG1</model>
 		<texture>F_Hair_White</texture>
 		<noChoose>true</noChoose>
 	</female>
 	<female>
-		<name>F_HannaAltG1</name>
-		<model>skinned\hair\F_Hanna</model>
-		<texture>Hair_Hanna</texture>
+		<name>F_HannaAltG3</name>
+		<model>skinned\hair\F_HannaG3</model>
+		<texture>F_Hair_White</texture>
 		<noChoose>true</noChoose>
 	</female>
 </hairStyles>
