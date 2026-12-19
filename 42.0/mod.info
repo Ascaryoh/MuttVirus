@@ -6,7 +6,7 @@ modversion=0.1
 verionMin=42.23
 require=FH
 
-description=TBA
+description=Currently only adds a single hairstyle for the female avatar. Will be expanded upon in the future.
 
 poster=poster.png
-icon=poster.png
+icon=icon.png
