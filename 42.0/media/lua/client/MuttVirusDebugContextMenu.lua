@@ -12,7 +12,7 @@ local function setTimeOfDay(player, timeOfDay)
 	end
 end
 
-local function onFillWorldObjectContextMenu(playerNum, context, worldobjects, test)
+local function doMuttVirusDebugMenu(playerNum, context, worldobjects, test)
 	if test and ISWorldObjectContextMenu.Test then return true end
 
 	local player = getSpecificPlayer(playerNum)
@@ -43,4 +43,4 @@ local function onFillWorldObjectContextMenu(playerNum, context, worldobjects, te
 	end
 end
 
-Events.OnFillWorldObjectContextMenu.Add(onFillWorldObjectContextMenu)
+Events.OnFillWorldObjectContextMenu.Add(doMuttVirusDebugMenu)

@@ -1,3 +1,5 @@
+-- Server-side handling for mod debug commands
+
 local function onClientCommand(module, command, player, args)
 	if module ~= "MuttVirus" or command ~= "setTimeOfDay" then return end
 
