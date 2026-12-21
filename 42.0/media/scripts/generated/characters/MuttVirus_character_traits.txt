@@ -1,0 +1,22 @@
+module MuttVirus
+{
+    character_trait_definition muttvirus:mutt
+    {
+        IsProfessionTrait = true,
+        DisabledInMultiplayer = false,
+        CharacterTrait = muttvirus:mutt,
+        Cost = 0,
+        UIName = UI_trait_mutt,
+        UIDescription = UI_trait_muttDesc,
+    }
+
+    character_trait_definition muttvirus:catalyst
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = muttvirus:catalyst,
+        Cost = 1,
+        UIName = UI_trait_catalyst,
+        UIDescription = UI_trait_catalystDesc,
+    }
+}
