@@ -1,5 +1,7 @@
 {
+    "IGUI_DebugContext_InfectSelf": "Infect Self",
     "IGUI_DebugContext_SetTimeOfDay": "Set Time of Day",
+    "IGUI_DebugContext_ZombifySelf": "Zombify Self",
     "IGUI_Hair_F_Hanna": "Hanna",
     "IGUI_Hair_F_HannaAlt": "Hanna Alt"
 }
