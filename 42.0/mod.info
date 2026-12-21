@@ -2,7 +2,7 @@ name=Mutt Virus
 
 id=MuttVirus
 author=Ascaryoh
-modversion=0.1
+modversion=0.1.1
 verionMin=42.23
 require=FH
 

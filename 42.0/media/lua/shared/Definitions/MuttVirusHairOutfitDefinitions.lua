@@ -1,6 +1,6 @@
 require 'Definitions/HairOutfitDefinitions'
 
-local cat1 = {
+local cat = {
     name = "F_Hanna",
     onlyFor = "ZombiesDontLike",
 };
