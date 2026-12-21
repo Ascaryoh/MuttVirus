@@ -37,6 +37,8 @@ local function onPlayerGetDamage(player, damageType, damage)
     -- Sync all changes to player
     sendDamage(player)
     syncPlayerStats(player, 0x00800000) -- Sync code for zombie infection
+
+    sendServerCommand(player, "MuttVirus", "aquireMuttTrait", {})
 end
 
 Events.OnPlayerGetDamage.Add(onPlayerGetDamage)
