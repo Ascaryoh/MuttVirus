@@ -38,7 +38,11 @@ local function onPlayerGetDamage(player, damageType, damage)
     sendDamage(player)
     syncPlayerStats(player, 0x00800000) -- Sync code for zombie infection
 
-    sendServerCommand(player, "MuttVirus", "aquireMuttTrait", {})
+    if isServer() then
+        sendServerCommand(player, "MuttVirus", "aquireMuttTrait", { playerOnlineID = player:getOnlineID() })
+    else
+        triggerEvent("MuttVirus_aquireMuttTrait", player)
+    end
 end
 
 Events.OnPlayerGetDamage.Add(onPlayerGetDamage)
