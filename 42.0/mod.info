@@ -2,11 +2,11 @@ name=Mutt Virus
 
 id=MuttVirus
 author=Ascaryoh
-modversion=0.1.1
+modversion=0.2
 verionMin=42.23
 require=FH
 
-description=Currently only adds a single hairstyle for the female avatar. Will be expanded upon in the future.
+description=Adds the new mutt trait and two custom hairstyles
 
 poster=poster.png
 icon=icon.png
