@@ -22,6 +22,7 @@ The mutt trait defines the player as a sort of monster other than the usual zed.
 
 **Current mutt abilities:**
 - As a mutt, the player can no longer aquire the Knox Infection. Although zed's will still attack the player, they can no longer transfer the infection to the player.
+- Player wounds heal much faster at night. This also includes glass and bullets automatically unlodging from wounds. Bites, however, do not heal faster.
 
 ### Player Cosmetics
 
