@@ -1,0 +1,51 @@
+VERSION = 1,
+
+option MuttVirus.WoundHealingStep
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 0.01,
+    page = MuttVirus,
+    translation = MuttVirus_WoundHealingStep,
+    tooltip = MuttViurus_WoundHealingStep_tooltip,
+}
+
+option MuttVirus.BitesHealFaster
+{
+    type = boolean,
+    default = false,
+    page = MuttVirus,
+    translation = MuttVirus_BitesHealFaster,
+    tooltip = MuttVirus_BitesHealFaster_tooltip,
+}
+
+option MuttVirus.DeepWoundHealCriteria
+{
+    type = enum,
+    numValues = 3,
+    default = 1,
+    page = MuttVirus,
+    translation = MuttVirus_DeepWoundHealCriteria,
+    tooltip = MuttVirus_DeepWoundHealCriteria_tooltip,
+}
+
+option MuttVirus.BulletsAutomaticallyUnlodge
+{
+    type = boolean,
+    default = true,
+    page = MuttVirus,
+    translation = MuttVirus_BulletsAutomaticallyUnlodge,
+    tooltip = MuttVirus_BulletsAutomaticallyUnlodge_tooltip,
+}
+
+option MuttVirus.BulletUnlodgeSkill
+{
+    type = integer,
+    min = 0,
+    max = 10,
+    default = 10,
+    page = MuttVirus,
+    translation = MuttVirus_BulletUnlodgeSkill,
+    tooltip = MuttVirus_BulletUnlodgeSkill_tooltip,
+}

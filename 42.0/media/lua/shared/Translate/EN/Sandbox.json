@@ -1,0 +1,16 @@
+{
+    "Sandbox_MuttVirus": "Mutt Virus",
+    "Sandbox_MuttVirus_BitesHealFaster": "Bites Heal Faster",
+    "Sandbox_MuttVirus_BitesHealFaster_tooltip": "When enabled, bites will heal faster for mutts.",
+    "Sandbox_MuttVirus_BulletsAutomaticallyUnlodge": "Bullets Automatically Unlodge",
+    "Sandbox_MuttVirus_BulletsAutomaticallyUnlodge_tooltip": "When enabled, bullets will automatically unlodge from wounds for mutts after the wound has stopped bleeding. <LINE> Deep wounds are still generated when bullets are removed from body parts.",
+    "Sandbox_MuttVirus_BulletUnlodgeSkill": "Bullet Unlodge Skill",
+    "Sandbox_MuttVirus_BulletUnlodgeSkill_tooltip": "The severity of deep wounds that are generated when lodged bullets heal for mutts. <LINE> A higher number creates less severe deep wounds (follows the same principle as the First Aid skill level for bullet removal).",
+    "Sandbox_MuttVirus_DeepWoundHealCriteria": "Deep Wound Heal Criteria",
+    "Sandbox_MuttVirus_DeepWoundHealCriteria_option1": "No criteria",
+    "Sandbox_MuttVirus_DeepWoundHealCriteria_option2": "Only no glass",
+    "Sandbox_MuttVirus_DeepWoundHealCriteria_option3": "No glass and bandaged",
+    "Sandbox_MuttVirus_DeepWoundHealCriteria_tooltip": "Defines what criteria must be met for deep wounds to fully heal for mutts. <LINE> No criteria: deeps wounds will always fully heal as a mutt no matter what. <LINE> Only no glass: deep wounds will fully heal as a mutt as long as there is no glass in the wound. <LINE> No glass and bandaged: deep wounds will fully heal as a mutt only if there is no glass in the wound and the wound is bandaged.",
+    "Sandbox_MuttVirus_WoundHealingStep": "Wound Healing Step",
+    "Sandbox_MuttVirus_WoundHealingStep_tooltip": "How much a mutt wound heals every tick. <LINE> A high value will cause all wounds to heal instantly. <LINE> 0.00 = No fast healing."
+}

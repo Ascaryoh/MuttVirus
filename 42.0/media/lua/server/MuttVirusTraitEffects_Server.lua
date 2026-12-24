@@ -1,5 +1,17 @@
 local SU = require "MuttVirusServerUtils"
 
+local function getSandboxCfg()
+    local cfg = SandboxVars.MuttVirus
+    return {
+        -- Mutt healing options
+        WOUND_HEALING_STEP = cfg and cfg.WoundHealingStep or 0.01,
+        BITES_HEAL_FASTER = cfg and cfg.BitesHealFaster ~= false,
+        DEEP_WOUND_HEAL_CRITERIA = cfg and cfg.DeepWoundHealCriteria or 1, -- 1 = No criteria, 2 = Only no glass, 3 = No glass and bandaged
+        BULLETS_AUTOMATICALLY_UNLODGE = cfg and cfg.BulletsAutomaticallyUnlodge ~= false,
+        BULLET_UNLODGE_SKILL = cfg and cfg.BulletUnlodgeSkill or 10,
+    }
+end
+
 local function tryRemovePlayerInfection(player)
     -- Players with the mutt trait can no longer become infected with the Knox Infection
     if player:getBodyDamage():isInfected() then
@@ -9,17 +21,13 @@ local function tryRemovePlayerInfection(player)
     end
 end
 
--- Replace these with sandbox configs later
-local WOUND_HEALING_MULTIPLIER = 0.01
-local DEEP_WOUNDS_FULLY_HEAL = true
-local BULLETS_AUTOMATICALLY_UNLODGE = true
-local BULLET_UNLODGE_SKILL = 10 -- Must be 1 to 10 I think
-local BITES_HEAL_FASTER = false
-
-local wounds = { "Scratch", "Cut", "DeepWound", "Bite", "Bleeding", "Burn", "Fracture", }
+local woundTypes = { "Scratch", "Cut", "DeepWound", "Bite", "Bleeding", "Burn", "Fracture", }
 
 -- Helper function for clearing a wound after it should heal
+-- Consider removing additional panic when deep wounds heal (MAYBE MAKE IT A SANDBOX SETTING?)
 local function finishWound(part, woundType)
+    local cfg = getSandboxCfg()
+
     if woundType == "Scratch" or woundType == "Cut" or woundType == "DeepWound" then
         part:setGetBandageXp(true)
         part:setGetStitchXp(true)
@@ -40,8 +48,8 @@ local function finishWound(part, woundType)
         part:SetBitten(false, false)
         part:setGetBandageXp(true)
     elseif woundType == "Bleeding" then
-        if part:haveBullet() and BULLETS_AUTOMATICALLY_UNLODGE then
-            part:setHaveBullet(false, BULLET_UNLODGE_SKILL)
+        if part:haveBullet() and cfg.BULLETS_AUTOMATICALLY_UNLODGE then
+            part:setHaveBullet(false, cfg.BULLET_UNLODGE_SKILL)
         end
         part:setBleeding(false)
     elseif woundType == "Fracture" then
@@ -59,15 +67,19 @@ local function finishWound(part, woundType)
 end
 
 local function updateWoundTimes(player)
+    local cfg = getSandboxCfg()
     local parts = player:getBodyDamage():getBodyParts()
-    local healingAmount = WOUND_HEALING_MULTIPLIER * getGameTime():getMultiplier()
+    local healingAmount = cfg.WOUND_HEALING_STEP * getGameTime():getMultiplier()
 
     for i = 0, parts:size() - 1 do
         local part = parts:get(i)
 
-        for n, woundType in ipairs(wounds) do
+        for _, woundType in ipairs(woundTypes) do
             local currentTime = part["get" .. woundType .. "Time"](part)
-            if woundType == "Bite" and not BITES_HEAL_FASTER then currentTime = -1 end -- Skip fast healing for bites if they don't heal faster
+
+            -- Skip certain wounds under certain conditions
+            if woundType == "Bite" and not cfg.BITES_HEAL_FASTER then currentTime = -1 end -- Skip fast healing for bites if they don't heal faster
+            if woundType == "Bleeding" and part:bitten() and not cfg.BITES_HEAL_FASTER then currentTime = -1 end -- Skip fast healing for bleeding wounds if the part is bitten and bites don't heal faster
             
             if currentTime > 0 then
                 local newTime = currentTime - healingAmount
@@ -77,7 +89,8 @@ local function updateWoundTimes(player)
                 end
 
                 part["set" .. woundType .. "Time"](part, math.max(0, newTime))
-                if newTime <= 0 or (DEEP_WOUNDS_FULLY_HEAL and woundType == "DeepWound" and newTime <= 3) then
+                local deepWoundFlag = woundType == "DeepWound" and (cfg.DEEP_WOUND_HEAL_CRITERIA == 1 or (cfg.DEEP_WOUND_HEAL_CRITERIA == 2 and not part:haveGlass())) and newTime <= 3
+                if newTime <= 0 or deepWoundFlag then
                     finishWound(part, woundType)
                 end
             end
