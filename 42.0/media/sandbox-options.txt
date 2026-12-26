@@ -1,5 +1,14 @@
 VERSION = 1,
 
+option MuttVirus.MuttsNeverPanic
+{
+    type = boolean,
+    default = true,
+    page = MuttVirus,
+    translation = MuttVirus_MuttsNeverPanic,
+    tooltip = MuttVirus_MuttsNeverPanic_tooltip,
+}
+
 option MuttVirus.WoundHealingStep
 {
     type = double,

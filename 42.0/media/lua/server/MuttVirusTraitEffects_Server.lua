@@ -3,6 +3,9 @@ local SU = require "MuttVirusServerUtils"
 local function getSandboxCfg()
     local cfg = SandboxVars.MuttVirus
     return {
+        -- Mutt stat options
+        MUTTS_NEVER_PANIC = cfg and cfg.MuttsNeverPanic ~= false,
+
         -- Mutt healing options
         WOUND_HEALING_STEP = cfg and cfg.WoundHealingStep or 0.01,
         BITES_HEAL_FASTER = cfg and cfg.BitesHealFaster ~= false,
@@ -24,7 +27,7 @@ end
 local woundTypes = { "Scratch", "Cut", "DeepWound", "Bite", "Bleeding", "Burn", "Fracture", }
 
 -- Helper function for clearing a wound after it should heal
--- Consider removing additional panic when deep wounds heal (MAYBE MAKE IT A SANDBOX SETTING?)
+-- Consider removing additional panic on deep wound heal
 local function finishWound(part, woundType)
     local cfg = getSandboxCfg()
 
@@ -104,8 +107,16 @@ local function onTick()
     SU.forEachValidPlayer(function(player)
         if player:hasTrait(MuttVirus.CharacterTrait.MUTT) then
             tryRemovePlayerInfection(player)
-            
+
             if not player:isDead() and getGameTime():isNight() then
+                -- Reset player panic
+                local cfg = getSandboxCfg()
+                local stats = player:getStats()
+                if cfg.MUTTS_NEVER_PANIC and stats:get(CharacterStat.PANIC) > 0 then
+                    stats:reset(CharacterStat.PANIC)
+                    syncPlayerStats(player, 0x00000100)
+                end
+
                 updateWoundTimes(player)
             end
         end

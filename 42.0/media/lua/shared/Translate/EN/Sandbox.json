@@ -11,6 +11,8 @@
     "Sandbox_MuttVirus_DeepWoundHealCriteria_option2": "Only no glass",
     "Sandbox_MuttVirus_DeepWoundHealCriteria_option3": "No glass and bandaged",
     "Sandbox_MuttVirus_DeepWoundHealCriteria_tooltip": "Defines what criteria must be met for deep wounds to fully heal for mutts. <LINE> No criteria: deeps wounds will always fully heal as a mutt no matter what. <LINE> Only no glass: deep wounds will fully heal as a mutt as long as there is no glass in the wound. <LINE> No glass and bandaged: deep wounds will fully heal as a mutt only if there is no glass in the wound and the wound is bandaged.",
+    "Sandbox_MuttVirus_MuttsNeverPanic": "Mutts Never Panic",
+    "Sandbox_MuttVirus_MuttsNeverPanic_tooltip": "When enabled, continuously removes panic from mutts at night.",
     "Sandbox_MuttVirus_WoundHealingStep": "Wound Healing Step",
     "Sandbox_MuttVirus_WoundHealingStep_tooltip": "How much a mutt wound heals every tick. <LINE> A high value will cause all wounds to heal instantly. <LINE> 0.00 = No fast healing."
 }
