@@ -103,10 +103,65 @@ local function updateWoundTimes(player)
     sendDamage(player)
 end
 
+local function updatePlayerTrait(player, traitName, traitInfo)
+    if traitInfo.exclusive and player:hasTrait(traitInfo.exclusive) then return end
+
+    local traits = player:getCharacterTraits()
+    local md = player:getModData()
+    local isNight = getGameTime():isNight()
+
+    local key = "MuttVirusCached" .. traitName
+    local cachedTrait = md[key]
+
+    if isNight then
+        if cachedTrait == nil then
+            if player:hasTrait(traitInfo.good) then
+                md[key] = "good"
+            elseif traitInfo.bad and player:hasTrait(traitInfo.bad) then
+                md[key] = "bad"
+            else
+                md[key] = "none"
+            end
+        end
+
+        if traitInfo.bad and player:hasTrait(traitInfo.bad) then
+            traits:remove(traitInfo.bad)
+        end
+        if not player:hasTrait(traitInfo.good) then
+            traits:add(traitInfo.good)
+        end
+    elseif not isNight and cachedTrait ~= nil then
+        if cachedTrait ~= "good" then
+            traits:remove(traitInfo.good)
+            if traitInfo.bad and cachedTrait == "bad" and not player:hasTrait(traitInfo.bad) then
+                traits:add(traitInfo.bad)
+            end
+        end
+
+        if cachedTrait == "good" and not player:hasTrait(traitInfo.good) then
+            traits:add(traitInfo.good)
+        end
+
+        md[key] = nil
+    end
+end
+
+-- If the player has the exclusive traits, then they won't get any of the associated good traits during nighttime
+local traitTypes = {
+    NightVision = { good = CharacterTrait.NIGHT_VISION, },
+    Sight = { good = CharacterTrait.EAGLE_EYED, exclusive = CharacterTrait.SHORT_SIGHTED, },
+    Hearing = { good = CharacterTrait.KEEN_HEARING, bad = CharacterTrait.HARD_OF_HEARING, exclusive = CharacterTrait.DEAF, },
+    Stomach = { good = CharacterTrait.IRON_GUT, bad = CharacterTrait.WEAK_STOMACH, },
+}
+
 local function onTick()
     SU.forEachValidPlayer(function(player)
         if player:hasTrait(MuttVirus.CharacterTrait.MUTT) then
             tryRemovePlayerInfection(player)
+
+            for traitName, traitInfo in pairs(traitTypes) do
+                updatePlayerTrait(player, traitName, traitInfo)
+            end
 
             if not player:isDead() and getGameTime():isNight() then
                 -- Reset player panic
@@ -114,7 +169,7 @@ local function onTick()
                 local stats = player:getStats()
                 if cfg.MUTTS_NEVER_PANIC and stats:get(CharacterStat.PANIC) > 0 then
                     stats:reset(CharacterStat.PANIC)
-                    syncPlayerStats(player, 0x00000100)
+                    syncPlayerStats(player, 0x00002000)
                 end
 
                 updateWoundTimes(player)
