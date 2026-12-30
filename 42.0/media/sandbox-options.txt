@@ -9,6 +9,17 @@ option MuttVirus.MuttsNeverPanic
     tooltip = MuttVirus_MuttsNeverPanic_tooltip,
 }
 
+option MuttVirus.HungerRateMultiplier
+{
+    type = double,
+    min = 1.0,
+    max = 100.0,
+    default = 2,
+    page = MuttVirus,
+    translation = MuttVirus_HungerRateMultiplier,
+    tooltip = MuttVirus_HungerRateMultiplier_tooltip,
+}
+
 option MuttVirus.WoundHealingStep
 {
     type = double,

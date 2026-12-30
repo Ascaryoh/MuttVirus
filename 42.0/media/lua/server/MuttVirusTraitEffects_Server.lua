@@ -5,6 +5,7 @@ local function getSandboxCfg()
     return {
         -- Mutt stat options
         MUTTS_NEVER_PANIC = cfg and cfg.MuttsNeverPanic ~= false,
+        HUNGER_RATE_MULTIPLIER = cfg and cfg.HungerRateMultiplier or 2,
 
         -- Mutt healing options
         WOUND_HEALING_STEP = cfg and cfg.WoundHealingStep or 0.01,
@@ -146,6 +147,30 @@ local function updatePlayerTrait(player, traitName, traitInfo)
     end
 end
 
+local function increaseHunger(player)
+    local cfg = getSandboxCfg()
+
+    local stats = player:getStats()
+    local isWellFed = player:getMoodles():getMoodleLevel(MoodleType.FOOD_EATEN) > 0
+
+    local hungerBaseRate = 0.0000096 -- This value comes from vanilla
+    local hungerRate = (cfg.HUNGER_RATE_MULTIPLIER - 1) * hungerBaseRate -- Minus 1 here b/c this adds to the already existing hunger drain in vanilla, it does not replace it
+
+    local appetite = 1 - stats:get(CharacterStat.HUNGER)
+    if player:hasTrait(CharacterTrait.HEARTY_APPETITE) then appetite = appetite * 1.5 end
+    if player:hasTrait(CharacterTrait.LIGHT_EATER) then appetite = appetite * 0.75 end
+
+    local gameTime = getGameTime()
+    local amount = hungerRate * getSandboxOptions():getStatsDecreaseMultiplier()
+        * appetite * gameTime:getMultiplier() * gameTime:getDeltaMinutesPerDay()
+        * player:getHungerMultiplier()
+
+    stats:add(CharacterStat.HUNGER, amount)
+    if amount ~= 0 then
+        syncPlayerStats(player, 0x00000080) -- Sync code for hunger
+    end
+end
+
 -- If the player has the exclusive traits, then they won't get any of the associated good traits during nighttime
 local traitTypes = {
     NightVision = { good = CharacterTrait.NIGHT_VISION, },
@@ -164,12 +189,17 @@ local function onTick()
             end
 
             if not player:isDead() and getGameTime():isNight() then
+                -- Player hunger stuff
+                if not player:isAsleep() then
+                    increaseHunger(player)
+                end
+
                 -- Reset player panic
                 local cfg = getSandboxCfg()
                 local stats = player:getStats()
                 if cfg.MUTTS_NEVER_PANIC and stats:get(CharacterStat.PANIC) > 0 then
                     stats:reset(CharacterStat.PANIC)
-                    syncPlayerStats(player, 0x00002000)
+                    syncPlayerStats(player, 0x00002000) -- Sync code for panic
                 end
 
                 updateWoundTimes(player)
