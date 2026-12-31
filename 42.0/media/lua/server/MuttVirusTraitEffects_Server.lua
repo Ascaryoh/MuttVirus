@@ -116,7 +116,7 @@ local function updatePlayerTrait(player, traitName, traitInfo)
 
     if isNight then
         if cachedTrait == nil then
-            if player:hasTrait(traitInfo.good) then
+            if traitInfo.good and player:hasTrait(traitInfo.good) then
                 md[key] = "good"
             elseif traitInfo.bad and player:hasTrait(traitInfo.bad) then
                 md[key] = "bad"
@@ -128,18 +128,20 @@ local function updatePlayerTrait(player, traitName, traitInfo)
         if traitInfo.bad and player:hasTrait(traitInfo.bad) then
             traits:remove(traitInfo.bad)
         end
-        if not player:hasTrait(traitInfo.good) then
+        if traitInfo.good and not player:hasTrait(traitInfo.good) then
             traits:add(traitInfo.good)
         end
     elseif not isNight and cachedTrait ~= nil then
         if cachedTrait ~= "good" then
-            traits:remove(traitInfo.good)
+            if traitInfo.good then
+                traits:remove(traitInfo.good)
+            end
             if traitInfo.bad and cachedTrait == "bad" and not player:hasTrait(traitInfo.bad) then
                 traits:add(traitInfo.bad)
             end
         end
 
-        if cachedTrait == "good" and not player:hasTrait(traitInfo.good) then
+        if traitInfo.good and cachedTrait == "good" and not player:hasTrait(traitInfo.good) then
             traits:add(traitInfo.good)
         end
 
@@ -177,6 +179,7 @@ local traitTypes = {
     Sight = { good = CharacterTrait.EAGLE_EYED, exclusive = CharacterTrait.SHORT_SIGHTED, },
     Hearing = { good = CharacterTrait.KEEN_HEARING, bad = CharacterTrait.HARD_OF_HEARING, exclusive = CharacterTrait.DEAF, },
     Stomach = { good = CharacterTrait.IRON_GUT, bad = CharacterTrait.WEAK_STOMACH, },
+    Hemophobia = { bad = CharacterTrait.HEMOPHOBIC, },
 }
 
 local function onTick()
