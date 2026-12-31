@@ -1,5 +1,14 @@
 VERSION = 1,
 
+option MuttVirus.PlayerSpeech
+{
+    type = boolean,
+    default = true,
+    page = MuttVirus,
+    translation = MuttVirus_PlayerSpeech,
+    tooltip = MuttVirus_PlayerSpeech_tooltip,
+}
+
 option MuttVirus.MuttsNeverPanic
 {
     type = boolean,

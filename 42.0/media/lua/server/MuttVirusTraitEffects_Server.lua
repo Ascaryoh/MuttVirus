@@ -104,6 +104,8 @@ local function updateWoundTimes(player)
     sendDamage(player)
 end
 
+local traitStatuses = { GOOD = "good", BAD = "bad", NONE = "none", }
+
 local function updatePlayerTrait(player, traitName, traitInfo)
     if traitInfo.exclusive and player:hasTrait(traitInfo.exclusive) then return end
 
@@ -117,11 +119,11 @@ local function updatePlayerTrait(player, traitName, traitInfo)
     if isNight then
         if cachedTrait == nil then
             if traitInfo.good and player:hasTrait(traitInfo.good) then
-                md[key] = "good"
+                md[key] = traitStatuses.GOOD
             elseif traitInfo.bad and player:hasTrait(traitInfo.bad) then
-                md[key] = "bad"
+                md[key] = traitStatuses.BAD
             else
-                md[key] = "none"
+                md[key] = traitStatuses.NONE
             end
         end
 
@@ -132,16 +134,16 @@ local function updatePlayerTrait(player, traitName, traitInfo)
             SU.addTrait(player, traitInfo.good)
         end
     elseif not isNight and cachedTrait ~= nil then
-        if cachedTrait ~= "good" then
+        if cachedTrait ~= traitStatuses.GOOD then
             if traitInfo.good then
                 SU.removeTrait(player, traitInfo.good)
             end
-            if traitInfo.bad and cachedTrait == "bad" then
+            if traitInfo.bad and cachedTrait == traitStatuses.BAD then
                 SU.addTrait(player, traitInfo.bad)
             end
         end
 
-        if traitInfo.good and cachedTrait == "good" then
+        if traitInfo.good and cachedTrait == traitStatuses.GOOD then
             SU.addTrait(player, traitInfo.good)
         end
 
@@ -167,8 +169,8 @@ local function increaseHunger(player)
         * appetite * gameTime:getMultiplier() * gameTime:getDeltaMinutesPerDay()
         * player:getHungerMultiplier()
 
-    stats:add(CharacterStat.HUNGER, amount)
     if amount ~= 0 then
+        stats:add(CharacterStat.HUNGER, amount)
         syncPlayerStats(player, 0x00000080) -- Sync code for hunger
     end
 end

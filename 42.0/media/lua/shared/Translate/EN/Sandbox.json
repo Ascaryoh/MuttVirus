@@ -15,6 +15,8 @@
     "Sandbox_MuttVirus_HungerRateMultiplier_tooltip": "Multiplies the rate at which mutts get hungry. <LINE> 1.00 = Vanilla hunger rate (no effect).",
     "Sandbox_MuttVirus_MuttsNeverPanic": "Mutts Never Panic",
     "Sandbox_MuttVirus_MuttsNeverPanic_tooltip": "When enabled, continuously removes panic from mutts at night.",
+    "Sandbox_MuttVirus_PlayerSpeech": "Player Speech",
+    "Sandbox_MuttVirus_PlayerSpeech_tooltip": "When disabeled, players will not say anything when they turn into a mutt.",
     "Sandbox_MuttVirus_WoundHealingStep": "Wound Healing Step",
     "Sandbox_MuttVirus_WoundHealingStep_tooltip": "How much a mutt wound heals every tick. <LINE> A high value will cause all wounds to heal instantly. <LINE> 0.00 = No fast healing."
 }
