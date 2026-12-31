@@ -14,10 +14,8 @@ local function onPlayerGetDamage(player, damageType, damage)
     if damage < 100 and stats:get(CharacterStat.ZOMBIE_INFECTION) < 99 then return end
 
     -- Update player traits
-    traits:remove(MuttVirus.CharacterTrait.CATALYST)
-    if not traits:get(MuttVirus.CharacterTrait.MUTT) then
-        traits:add(MuttVirus.CharacterTrait.MUTT)
-    end
+    SU.removeTrait(player, MuttVirus.CharacterTrait.CATALYST)
+    SU.addTrait(player, MuttVirus.CharacterTrait.MUTT)
 
     -- Reset infection status
     SU.removePlayerInfection(player)

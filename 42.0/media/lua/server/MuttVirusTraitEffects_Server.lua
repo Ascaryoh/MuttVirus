@@ -125,24 +125,24 @@ local function updatePlayerTrait(player, traitName, traitInfo)
             end
         end
 
-        if traitInfo.bad and player:hasTrait(traitInfo.bad) then
-            traits:remove(traitInfo.bad)
+        if traitInfo.bad then
+            SU.removeTrait(player, traitInfo.bad)
         end
-        if traitInfo.good and not player:hasTrait(traitInfo.good) then
-            traits:add(traitInfo.good)
+        if traitInfo.good then
+            SU.addTrait(player, traitInfo.good)
         end
     elseif not isNight and cachedTrait ~= nil then
         if cachedTrait ~= "good" then
             if traitInfo.good then
-                traits:remove(traitInfo.good)
+                SU.removeTrait(player, traitInfo.good)
             end
-            if traitInfo.bad and cachedTrait == "bad" and not player:hasTrait(traitInfo.bad) then
-                traits:add(traitInfo.bad)
+            if traitInfo.bad and cachedTrait == "bad" then
+                SU.addTrait(player, traitInfo.bad)
             end
         end
 
-        if traitInfo.good and cachedTrait == "good" and not player:hasTrait(traitInfo.good) then
-            traits:add(traitInfo.good)
+        if traitInfo.good and cachedTrait == "good" then
+            SU.addTrait(player, traitInfo.good)
         end
 
         md[key] = nil

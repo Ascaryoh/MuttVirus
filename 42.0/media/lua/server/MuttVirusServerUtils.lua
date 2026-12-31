@@ -1,8 +1,22 @@
 local MuttVirusServerUtils = {}
 
-function MuttVirusServerUtils.removePlayerInfection(player)
-    if not player then return end
+-- TRAIT HELPERS
 
+function MuttVirusServerUtils.addTrait(player, trait)
+    if not player:hasTrait(trait) then
+        player:getCharacterTraits():add(trait)
+    end
+end
+
+function MuttVirusServerUtils.removeTrait(player, trait)
+    if player:hasTrait(trait) then
+        player:getCharacterTraits():remove(trait)
+    end
+end
+
+-- PLAYER ROUTINES & HELPERS
+
+function MuttVirusServerUtils.removePlayerInfection(player)
     local bd = player:getBodyDamage()
     local parts = bd:getBodyParts()
     local stats = player:getStats()
