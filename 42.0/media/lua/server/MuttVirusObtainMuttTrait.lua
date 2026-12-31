@@ -1,6 +1,6 @@
 -- Transform a Catalyst player before infection damage kills them.
 
-local SU = require "MuttVirusServerUtils"
+local Utils = require "Utils/MuttVirusSharedUtils"
 
 local function onPlayerGetDamage(player, damageType, damage)
     if damageType ~= "INFECTION" or not player or player:isDead() then return end
@@ -14,11 +14,11 @@ local function onPlayerGetDamage(player, damageType, damage)
     if damage < 100 and stats:get(CharacterStat.ZOMBIE_INFECTION) < 99 then return end
 
     -- Update player traits
-    SU.removeTrait(player, MuttVirus.CharacterTrait.CATALYST)
-    SU.addTrait(player, MuttVirus.CharacterTrait.MUTT)
+    Utils.removeTrait(player, MuttVirus.CharacterTrait.CATALYST)
+    Utils.addTrait(player, MuttVirus.CharacterTrait.MUTT)
 
     -- Reset infection status
-    SU.removePlayerInfection(player)
+    Utils.removePlayerInfection(player)
 
     -- Reset overall health to 100
     local parts = bd:getBodyParts()
@@ -30,7 +30,7 @@ local function onPlayerGetDamage(player, damageType, damage)
     
     -- Sync all changes to player
     sendDamage(player)
-    syncPlayerStats(player, 0x00800000) -- Sync code for zombie infection
+    Utils.syncPlayerStat(player, CharacterStat.ZOMBIE_INFECTION)
 
     if isServer() then
         sendServerCommand(player, "MuttVirus", "aquireMuttTrait", { playerOnlineID = player:getOnlineID() })

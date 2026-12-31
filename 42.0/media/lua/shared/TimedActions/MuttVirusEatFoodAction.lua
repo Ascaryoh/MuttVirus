@@ -1,5 +1,6 @@
 -- This script edits the vanilla ISEatFoodAction to add protection for Mutt trait players at night
 
+local Utils = require "Utils/MuttVirusSharedUtils"
 require "TimedActions/ISEatFoodAction"
 
 -- Maybe make it so that eating raw food still has benefits?
@@ -8,8 +9,7 @@ local function eatWithFoodProtection(action, eat, ...)
     local player = action.character
     local food = action.item
     if not player or not instanceof(player, "IsoPlayer") or player:isDead()
-        or not player:hasTrait(MuttVirus.CharacterTrait.MUTT) or not getGameTime():isNight()
-        or not food or not instanceof(food, "Food") then
+        or not Utils.isPlayerTurned(player) or not food or not instanceof(food, "Food") then
         return eat(action, ...)
     end
 
@@ -29,20 +29,22 @@ local function eatWithFoodProtection(action, eat, ...)
 
     local result = eat(action, ...)
 
-    local syncFlags = 0
+    local syncStats = {}
     if restorePoison and stats:get(CharacterStat.POISON) > poison then
         stats:set(CharacterStat.POISON, poison)
-        syncFlags = syncFlags + 0x00004000
+        table.insert(syncStats, CharacterStat.POISON)
     end
     -- if stats:get(CharacterStat.UNHAPPINESS) > unhappiness then
     --     stats:set(CharacterStat.UNHAPPINESS, unhappiness)
-    --     syncFlags = syncFlags + 0x00100000
+    --     table.insert(syncStats, CharacterStat.UNHAPPINESS)
     -- end
+    
     if dangerousRaw and bodyDamage:getHealthFromFoodTimer() < healingTimer then
         bodyDamage:setHealthFromFoodTimer(healingTimer)
     end
-    if syncFlags ~= 0 then
-        syncPlayerStats(player, syncFlags)
+
+    if #syncStats > 0 then
+        Utils.syncPlayerStats(player, syncStats)
     end
 
     return result

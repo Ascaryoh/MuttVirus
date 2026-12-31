@@ -1,4 +1,4 @@
-local SU = require "MuttVirusServerUtils"
+local Utils = require "Utils/MuttVirusSharedUtils"
 
 local function getSandboxCfg()
     local cfg = SandboxVars.MuttVirus
@@ -19,9 +19,9 @@ end
 local function tryRemovePlayerInfection(player)
     -- Players with the mutt trait can no longer become infected with the Knox Infection
     if player:getBodyDamage():isInfected() then
-        SU.removePlayerInfection(player)
+        Utils.removePlayerInfection(player)
         sendDamage(player)
-        syncPlayerStats(player, 0x00800000) -- Sync code for zombie infection
+        Utils.syncPlayerStat(player, CharacterStat.ZOMBIE_INFECTION)
     end
 end
 
@@ -128,23 +128,23 @@ local function updatePlayerTrait(player, traitName, traitInfo)
         end
 
         if traitInfo.bad then
-            SU.removeTrait(player, traitInfo.bad)
+            Utils.removeTrait(player, traitInfo.bad)
         end
         if traitInfo.good then
-            SU.addTrait(player, traitInfo.good)
+            Utils.addTrait(player, traitInfo.good)
         end
     elseif not isNight and cachedTrait ~= nil then
         if cachedTrait ~= traitStatuses.GOOD then
             if traitInfo.good then
-                SU.removeTrait(player, traitInfo.good)
+                Utils.removeTrait(player, traitInfo.good)
             end
             if traitInfo.bad and cachedTrait == traitStatuses.BAD then
-                SU.addTrait(player, traitInfo.bad)
+                Utils.addTrait(player, traitInfo.bad)
             end
         end
 
         if traitInfo.good and cachedTrait == traitStatuses.GOOD then
-            SU.addTrait(player, traitInfo.good)
+            Utils.addTrait(player, traitInfo.good)
         end
 
         md[key] = nil
@@ -171,7 +171,7 @@ local function increaseHunger(player)
 
     if amount ~= 0 then
         stats:add(CharacterStat.HUNGER, amount)
-        syncPlayerStats(player, 0x00000080) -- Sync code for hunger
+        Utils.syncPlayerStat(player, CharacterStat.HUNGER)
     end
 end
 
@@ -185,7 +185,7 @@ local traitTypes = {
 }
 
 local function onTick()
-    SU.forEachValidPlayer(function(player)
+    Utils.forEachValidPlayer(function(player)
         if player:hasTrait(MuttVirus.CharacterTrait.MUTT) then
             tryRemovePlayerInfection(player)
 
@@ -204,7 +204,7 @@ local function onTick()
                 local stats = player:getStats()
                 if cfg.MUTTS_NEVER_PANIC and stats:get(CharacterStat.PANIC) > 0 then
                     stats:reset(CharacterStat.PANIC)
-                    syncPlayerStats(player, 0x00002000) -- Sync code for panic
+                    Utils.syncPlayerStat(player, CharacterStat.PANIC)
                 end
 
                 updateWoundTimes(player)
