@@ -6,8 +6,6 @@ Mutt Virus is mod for build 42 of the game Project Zomboid.
 - Two new player traits
 - Two new player hairstyles
 
-[Go to installation](/#installation)
-
 ## Features
 
 *The information below contains spoilers for the mod! Read with cuation...*

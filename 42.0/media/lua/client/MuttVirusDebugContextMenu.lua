@@ -67,7 +67,7 @@ local function doMuttVirusDebugMenu(playerNum, context, worldobjects, test)
 	local debugMenu = context:getSubMenu(debugOption.subOption)
 	if not debugMenu then return end
 
-	local muttOption = debugMenu:addOption("Mutt Virus", nil, nil)
+	local muttOption = debugMenu:addOption(getText("IGUI_DebugContext_MuttVirus"), nil, nil)
 	local muttMenu = ISContextMenu:getNew(debugMenu)
 	debugMenu:addSubMenu(muttOption, muttMenu)
 
