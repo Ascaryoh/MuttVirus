@@ -7,11 +7,11 @@ local function getSandboxCfg()
     local cfg = SandboxVars.MuttVirus
     return {
         -- Mutt eating corpse options
-        EATING_CORPSE_UNHAPPINESS_RELIEF = cfg and cfg.EatingCorpseUnhappinessRelief or 20.0,
-        EATING_CORPSE_BOREDOM_RELIEF = cfg and cfg.EatingCorpseBoredomRelief or 15.0,
-        EATING_CORPSE_STRESS_RELIEF = cfg and cfg.EatingCorpseStressRelief or 0.25,
-        EATING_CORPSE_HUNGER_RELIEF = cfg and cfg.EatingCorpseHungerRelief or 0.3,
-        EATING_HUMAN_CORPSE_MULTIPLIER = cfg and cfg.EatingHumanCorpseMultiplier or 3.0,
+        EATING_CORPSE_UNHAPPINESS_RELIEF = cfg and cfg.EatingCorpseUnhappinessRelief or 25.0,
+        EATING_CORPSE_BOREDOM_RELIEF = cfg and cfg.EatingCorpseBoredomRelief or 20.0,
+        EATING_CORPSE_STRESS_RELIEF = cfg and cfg.EatingCorpseStressRelief or 0.30,
+        EATING_CORPSE_HUNGER_RELIEF = cfg and cfg.EatingCorpseHungerRelief or 0.20,
+        EATING_HUMAN_CORPSE_MULTIPLIER = cfg and cfg.EatingHumanCorpseMultiplier or 2.0,
     }
 end
 
