@@ -6,9 +6,9 @@ Mutt Virus is mod for build 42 of the game Project Zomboid.
 - Two new player traits
 - Two new player hairstyles
 
-<br>
+[Go to installation](/#installation)
 
----
+## Features
 
 *The information below contains spoilers for the mod! Read with cuation...*
 
@@ -38,3 +38,24 @@ Two new hairstyles have been added to the game that only female characters can c
 - Hanna Alt
 
 Both hairstyles are identical; the only difference between them is their textures. The *Hanna* hairstyle does not spawn on the zombies to not break immersion.
+
+## Installation
+
+The mod is currently in its beta stage / development stage, so it must be installed via Git. The mod will be added to the Steam Workshop when it is out of its beta stage.
+
+**Steps to install:**
+- Set up the filepath:
+    - Go to your user folder and navigte to "Zomboid/Workshop"
+    - Create the following folders exactly as spelled, each folder being created inside of the previous one: "MuttVirus", "Contents", and "mods"
+- Open Git Bash
+- Through Bash, navigate to the "mods" folder you created previously
+    - Or you can enter this command to do the same thing: `cd Zomboid/Workshop/MuttVirus/Contents/mods`
+- Finally, clone the repo using this command: `git clone https://github.com/Ascaryoh/MuttVirus.git`
+
+<br>
+
+**Steps for updating the mod:**
+- Open Git Bash
+- Through Bash, navigate to "Zomboid/Workshop/MuttVirus/Contents/mods"
+    - Or you can enter this command to do the same thing: `cd Zomboid/Workshop/MuttVirus/Contents/mods`
+- Finally, clone the repo using this command: `git clone https://github.com/Ascaryoh/MuttVirus.git`
