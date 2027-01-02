@@ -2,8 +2,8 @@ name=Mutt Virus
 
 id=MuttVirus
 author=Ascaryoh
-modversion=0.3
-verionMin=42.23
+modversion=0.4
+versionMin=42.23
 require=FH
 
 description=Adds the new mutt trait and two custom hairstyles

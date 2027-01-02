@@ -15,7 +15,7 @@ module MuttVirus
         IsProfessionTrait = false,
         DisabledInMultiplayer = false,
         CharacterTrait = muttvirus:catalyst,
-        Cost = 1,
+        Cost = 10,
         UIName = UI_trait_catalyst,
         UIDescription = UI_trait_catalystDesc,
     }

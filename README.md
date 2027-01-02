@@ -27,6 +27,7 @@ The mutt trait defines the player as a sort of monster other than the usual zed.
 - During night, mutts have increased senses, a better stomach, and no fear of blood.
 - During night, mutts gain hunger *twice* as fast as normal.
 - At night, eating raw or rotten food has no negative effects. Unhappiness and boredom still affect the player when eating stale or rotten food.
+- Eating a corpse statiates hunger and lowers the player's unhappiness, boredom, and stress
 
 ### Player Cosmetics
 

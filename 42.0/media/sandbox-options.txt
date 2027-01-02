@@ -78,3 +78,58 @@ option MuttVirus.BulletUnlodgeSkill
     translation = MuttVirus_BulletUnlodgeSkill,
     tooltip = MuttVirus_BulletUnlodgeSkill_tooltip,
 }
+
+option MuttVirus.EatingCorpseUnhappinessRelief
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 20.0,
+    page = MuttVirus,
+    translation = MuttVirus_EatingCorpseUnhappinessRelief,
+    tooltip = MuttVirus_EatingCorpseUnhappinessRelief_tooltip,
+}
+
+option MuttVirus.EatingCorpseBoredomRelief
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 15.0,
+    page = MuttVirus,
+    translation = MuttVirus_EatingCorpseBoredomRelief,
+    tooltip = MuttVirus_EatingCorpseBoredomRelief_tooltip,
+}
+
+option MuttVirus.EatingCorpseStressRelief
+{
+    type = double,
+    min = 0.0,
+    max = 1.0,
+    default = 0.25,
+    page = MuttVirus,
+    translation = MuttVirus_EatingCorpseStressRelief,
+    tooltip = MuttVirus_EatingCorpseStressRelief_tooltip,
+}
+
+option MuttVirus.EatingCorpseHungerRelief
+{
+    type = double,
+    min = 0.0,
+    max = 1.0,
+    default = 0.3,
+    page = MuttVirus,
+    translation = MuttVirus_EatingCorpseHungerRelief,
+    tooltip = MuttVirus_EatingCorpseHungerRelief_tooltip,
+}
+
+option MuttVirus.EatingHumanCorpseMultiplier
+{
+    type = double,
+    min = 1.0,
+    max = 100.0,
+    default = 3.0,
+    page = MuttVirus,
+    translation = MuttVirus_EatingHumanCorpseMultiplier,
+    tooltip = MuttVirus_EatingHumanCorpseMultiplier_tooltip,
+}
