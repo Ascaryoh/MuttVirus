@@ -56,4 +56,4 @@ The mod is currently in its beta stage / development stage, so it must be instal
 - Open Git Bash
 - Through Bash, navigate to "Zomboid/Workshop/MuttVirus/Contents/mods"
     - Or you can enter this command to do the same thing: `cd Zomboid/Workshop/MuttVirus/Contents/mods`
-- Finally, clone the repo using this command: `git clone https://github.com/Ascaryoh/MuttVirus.git`
+- Finally, pull the update this command: `git pull`
